@@ -5,23 +5,22 @@ k, T, C, L = symbols(
 ) 
 
 # 1 способ
-C_ost = 70000
-Am_lst = [
-] 
+C_ost = 30000
+Am_lst = [] 
 C_ost_lst = []
 
-for i in range(8):
+for i in range(7):
     Am = (C - L) / T
     C_ost -= Am.subs({
         L: 0,
-        T: 8,
-        C: 70000
+        T: 7,
+        C: 30000
     }) 
     Am_lst.append(
         round(Am.subs({
             L: 0,
-            T: 8,
-            C: 70000
+            T: 7,
+            C: 30000
         }), 2)
     ) 
     C_ost_lst.append(round(C_ost,
@@ -32,14 +31,14 @@ print('C_ost_lst:', C_ost_lst)
 
 # 2 способ
 Aj = 0
-C_ost = 70000  
+C_ost = 30000  
 Am_lst_2 = []
 C_ost_lst_2 = []
 
-for i in range(8):
+for i in range(7):
     Am = k * 1 / T * (C - Aj)
-    C_ost -= Am.subs({k: 2, T: 8, C: 70000})
-    Am_lst_2.append(round(Am.subs({k: 2, T: 8, C: 70000}), 2))
+    C_ost -= Am.subs({k: 2, T: 7, C: 30000})
+    Am_lst_2.append(round(Am.subs({k: 2, T: 7, C: 30000}), 2))
     Aj += Am
     C_ost_lst_2.append(round(C_ost, 2))
 
